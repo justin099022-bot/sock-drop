@@ -1,0 +1,79 @@
+{
+  "series": "SOCK DROP",
+  "format": "45-60 second vertical (1080x1920, 30fps) 2D cartoon YouTube Short, family-friendly, ages 8-12",
+  "season_length": 20,
+  "current_season": 1,
+  "last_episode_made": 1,
+  "upload_timezone": "America/New_York",
+  "publish_time_local": "00:00",
+  "series_bible_doc": "https://claude.ai/artifact/Fv8YdwjrkaoqnMTFcnR44m",
+  "format_rules": [
+    "Open mid-spin in the dryer: Pip screams 'NOT THE SPIN CYCLE!' (cold open, 0-2s)",
+    "On-screen countdown pill 'DOOR OPENS IN 0:25' drives every episode",
+    "One new lost-object character per episode",
+    "One Remy button gag per episode (mute, pause, rewind, volume, power...)",
+    "End on a cliffhanger, slam back into the dryer, FOLLOW FOR PART N+1, last line cuts into the opening scream so it loops",
+    "Original music and SFX only (synthesized in audio.py); no copyrighted songs or characters"
+  ],
+  "characters": {
+    "Pip": "red/cream striped crew sock, mustard toe+heel, glossy black eyes, red yarn noodle arms, hole near toe; overconfident planner; catchphrase 'Don't worry. I've got a plan... -ish.'; voice kokoro sid 6 pitched +4.5",
+    "Remy": "charcoal retro TV remote, red power-button cap, cyan LED eyes on screen, colored keypad 1-9*0#; deadpan guide; 'Press one for help. Press two to panic.'; voice sid 9 speed 1.15 with lo-fi filter",
+    "Grizzle": "towering grey-lavender lint beast, amber eyes, felt teeth, buttons and threads in fur; lonely collector; 'Finders... KEEPERS.'; voice sid 10 pitched -6, low-pass",
+    "Penny": "Pip's matching sock with a teal bow and lashes; clever and calm; captured by Grizzle; voice sid 1"
+  },
+  "episodes": [
+    {
+      "n": 1,
+      "season": 1,
+      "title": "Lost in the Lint",
+      "youtube_title": "Where Do Your Missing Socks Actually Go? \ud83e\udde6",
+      "summary": "Pip is flung from the dryer into the Lint Lands, meets Remy ('press two to panic'), Remy MUTES Grizzle, Pip reaches the Door but sees Grizzle holding Penny ('Finders... keepers') and lands back in the dryer as the spin starts.",
+      "status": "scheduled: public 2026-12-06 00:00 ET",
+      "file": "published on YouTube; source in pipeline/ (Episode 1 scenes.py)",
+      "youtube_url": "https://youtube.com/shorts/swoOI7jWc4M"
+    }
+  ],
+  "planned": [
+    {
+      "n": 2,
+      "title": "The Earring Queen",
+      "beat": "Queen Glimmer (single sparkly earring) rules shiny lost things; Remy's PAUSE freezes her guards; cliffhanger: she knows where Penny is but wants 'the thing you lost first'"
+    },
+    {
+      "n": 3,
+      "title": "Puzzle Piece Pete",
+      "beat": "Pete never found where he fits; Remy's REWIND gives Pip one do-over jump; cliffhanger: Pete fits a hidden door in Grizzle's lair"
+    },
+    {
+      "n": 4,
+      "title": "Rubber Band Rapids",
+      "beat": "The Hair Tie Gang's slingshot taxi; Remy's VOLUME UP blast clears the rapids; cliffhanger: Remy's battery hits 0%"
+    },
+    {
+      "n": 5,
+      "title": "Battery Hunt",
+      "beat": "Old Double-A, wise battery in the junk-drawer canyon; Remy's POWER reboot resets his memory; cliffhanger: Remy remembers he was the remote for Grizzle's old house"
+    },
+    {
+      "n": 6,
+      "title": "Why Grizzle Keeps Things",
+      "beat": "Grizzle's lost teddy bear; Remy MUTEs Grizzle's crying; Pip trades the teddy for Penny; mid-season twist: the dryer door opens on a NEW house"
+    }
+  ],
+  "season_1_arc_after_6": "Episodes 7-20: Pip, Penny and Remy explore the new house's dryer world (a different Lint Land each few episodes), Grizzle becomes a reluctant ally, and the season builds to Ep 20 where the gang finds the 'Lost & Found Map' that shows every missing thing's way home. Season 2 starts a new mystery.",
+  "log": [
+    "2026-12-05: Ep1 uploaded via YouTube Studio (user selected file), scheduled public 2026-12-06 00:00 ET, made for kids."
+  ],
+  "youtube": {
+    "channel": "StreetFamee",
+    "made_for_kids": true,
+    "category": "Film & Animation",
+    "language": "English (United States)",
+    "altered_content_ai_disclosure": "Yes, AI was used",
+    "paid_promotion": false,
+    "tags": "sock drop, animated series, cartoon, missing socks, lost socks, animation, funny cartoon, shorts, family friendly, original animation",
+    "upload_via": "Zapier YouTubeV4CLIAPI upload_video",
+    "publish_mode": "TBD after test",
+    "ai_disclosure_note": "TBD after test"
+  }
+}

@@ -1,0 +1,7 @@
+clips/
+vo/
+*.mp4
+*.wav
+*.png
+__pycache__/
+chk*/

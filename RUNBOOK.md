@@ -1,0 +1,52 @@
+# SOCK DROP: making and publishing an episode in the cloud
+
+Justin asked for this to run fully automatically: every two days, a fresh cloud session makes the next episode, writes YouTube details that match it, and publishes it. There's no laptop, CapCut or browser in this process.
+
+- Repo: `justin099022-bot/sock-drop` (public). The code is in `pipeline/` and the progress file is `series_state.json`.
+- Series bible doc (Claude Docs): https://claude.ai/artifact/Fv8YdwjrkaoqnMTFcnR44m
+- YouTube channel: StreetFamee, uploaded through the **Zapier** connector (app `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`).
+
+## 0. Get the repo and read the state
+1. Run `add_repo` (owner `justin099022-bot`, repo `sock-drop`, access `push`), then clone it to `/home/claude/sock-drop` the way the tool says.
+2. Read `series_state.json`. Episode N = `last_episode_made + 1`; season = ceil(N / 20). If the previous episode's status says its upload is pending, publish that one first (step 5) using its release asset.
+
+## 1. Set up
+- `pip install --break-system-packages pycairo "sherpa-onnx==1.10.46" soundfile scipy` (it has to be sherpa-onnx 1.10.46).
+- Voice model: `mkdir -p /home/claude/tts && cd /home/claude/tts && curl -L -o kokoro.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2 && tar xjf kokoro.tar.bz2`
+- Work directory: `cp -r /home/claude/sock-drop/pipeline /home/claude/work && cd /home/claude/work`. Fonts used: Archivo Black and Poppins (both preinstalled).
+
+## 2. Write the episode
+- Use the planned beat for N if there is one. Otherwise write a new one that follows `season_1_arc_after_6` (or the current season's arc) and the `format_rules`. Episode 20 of each season is a finale: write the next season's arc into the state file.
+- 45-60 seconds. It loops: the final line cuts off into "NOT THE SPIN CYCLE!". Original and family-friendly, made for kids.
+
+## 3. Build it
+- `art.py` holds the characters (sock(), remy(), grizzle(), hand(), text helpers). Add new prop or character functions for the episode's new lost object.
+- Save Episode 1's `scenes.py` as `scenes_ep1.py` for reference. Write a new `scenes.py` with the same interface (`SCENES`, `VO`, `TOTAL`, `frame(ctx, t)`) and reuse its backgrounds (lint_lands, dryer_front, portal, ...).
+- `voices.py`: replace `LINES`, run it, then set the VO start times from `vo/durations.json`.
+- `audio.py`: keep the synth helpers and theme(); rewrite the cue section for the new timeline. Keep the dryer-rumble loop seam.
+- `captions.py`: new caption list (writes captions.ass/.srt/.json). The ASS style is already right: Poppins 96, white with a black outline, MarginV 440.
+- Check before rendering: `python3 contact.py sheet.png <times>`, then look at it with Read and fix overlaps and off-screen elements (face=-1 flips the arm x values).
+- Render: `python3 render.py` → concat with `-c copy` → `python3 audio.py` → loudnorm I=-14 → mux into `clean.mp4` → burn the captions: `ffmpeg -i clean.mp4 -vf ass=captions.ass -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a copy SockDrop_EpN_FINAL.mp4`.
+- Check frames of the finished file at about 10 moments before going on.
+
+## 4. Host the file for Zapier (GitHub release)
+- `gh api repos/justin099022-bot/sock-drop/releases -X POST -f tag_name=epN-upload -f name="Episode N upload" -F draft=false -F prerelease=true` → note the `id`.
+- Upload the asset: `curl -sS -X POST -H "Authorization: token $(gh auth token)" -H "Content-Type: video/mp4" --data-binary @SockDrop_EpN_FINAL.mp4 "https://uploads.github.com/repos/justin099022-bot/sock-drop/releases/<id>/assets?name=SockDrop_EpN_FINAL.mp4"`. If that token route fails, try `gh release upload epN-upload SockDrop_EpN_FINAL.mp4`. The download URL is `https://github.com/justin099022-bot/sock-drop/releases/download/epN-upload/SockDrop_EpN_FINAL.mp4`.
+
+## 5. Upload and publish through Zapier, with details written for THIS episode
+Run `inspect_zapier_actions` (YouTubeV4CLIAPI, upload_video) first, then `execute_zapier_write_action` with:
+- `title`: a new hook under 60 characters for this episode's story, one emoji at most.
+- `description`: 2-3 teaser lines that don't give away the twist; then "SOCK DROP, Episode N: <title>. An original animated series with a new episode every two days. Follow so you don't lose Pip!"; then `#shorts #animation #cartoon #missingsocks #animatedseries #funnyshorts #familyfriendly #sockdrop` plus 1-2 hashtags for the episode's new character.
+- `video`: the release download URL.
+- `tags`: `youtube.tags` from the state file plus 2-4 for this episode.
+- `category_id`: Film & Animation (resolve it with the dynamic enum; usually "1"). `made_for_kids`: true. `default_language` and `default_audio_language`: "en". `notify_subscribers`: true.
+- Publish time: the next 12:00 AM America/New_York. Set `privacy_status` "private" and `publish_at` to that time in ISO 8601 with the offset (e.g. 2026-12-08T00:00:00-05:00). If Zapier or YouTube refuses `publish_at` (it is meant for Partner channels), use the fallback in `youtube.publish_mode` in the state file.
+- Record the returned video id and the Shorts link `https://youtube.com/shorts/<id>`.
+- Then delete the release and its tag: `gh api -X DELETE repos/justin099022-bot/sock-drop/releases/<id>` and `gh api -X DELETE repos/justin099022-bot/sock-drop/git/refs/tags/epN-upload`.
+- YouTube's AI-use disclosure cannot be set through Zapier. If `youtube.ai_disclosure_note` says so, mention it in Justin's message.
+
+## 6. Record it
+- Copy the new `scenes.py` to `pipeline/episodes/epN_scenes.py` (and the voices LINES, captions list and any new art functions) so nothing is lost. Update `series_state.json`: last_episode_made, the episode entry (title, youtube_title, summary, status, video id, Shorts URL, publish time), remove it from `planned`, and add a `log` line. Commit and push to `main` (`git -c push.negotiate=true push`).
+- Add a row to the "Episode log" section of the series bible doc: episode, title, publish date, one-line summary.
+- Send Justin a short message: episode number, title, Shorts link and publish time, or exactly what blocked it.
+- If something fails partway, push whatever is finished, set the status to describe it, and tell Justin. Never sign in, change account settings, or touch any other video on the channel.
