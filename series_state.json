@@ -62,7 +62,8 @@
   ],
   "season_1_arc_after_6": "Episodes 7-20: Pip, Penny and Remy explore the new house's dryer world (a different Lint Land each few episodes), Grizzle becomes a reluctant ally, and the season builds to Ep 20 where the gang finds the 'Lost & Found Map' that shows every missing thing's way home. Season 2 starts a new mystery.",
   "log": [
-    "2026-12-05: Ep1 uploaded via YouTube Studio (user selected file), scheduled public 2026-12-06 00:00 ET, made for kids."
+    "2026-12-05: Ep1 uploaded via YouTube Studio (user selected file), scheduled public 2026-12-06 00:00 ET, made for kids.",
+    "2026-12-05: moved to fully cloud pipeline (GitHub repo + Zapier YouTube #3). Test upload with publish_at + made_for_kids succeeded and was deleted."
   ],
   "youtube": {
     "channel": "StreetFamee",
@@ -72,8 +73,9 @@
     "altered_content_ai_disclosure": "Yes, AI was used",
     "paid_promotion": false,
     "tags": "sock drop, animated series, cartoon, missing socks, lost socks, animation, funny cartoon, shorts, family friendly, original animation",
-    "upload_via": "Zapier YouTubeV4CLIAPI upload_video",
-    "publish_mode": "TBD after test",
-    "ai_disclosure_note": "TBD after test"
+    "upload_via": "Zapier YouTubeV4CLIAPI upload_video, connection YouTube #3 (02da7d69-11a2-8ed7-bbbe-37d095da8c60) ONLY",
+    "publish_mode": "private + publish_at next midnight ET (tested OK 2026-12-05)",
+    "ai_disclosure_note": "set containsSyntheticMedia=true with a videos.update PUT after upload (see RUNBOOK step 5)",
+    "upload_branch": "upload-test"
   }
 }

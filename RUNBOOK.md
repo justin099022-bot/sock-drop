@@ -4,7 +4,7 @@ Justin asked for this to run fully automatically: every two days, a fresh cloud 
 
 - Repo: `justin099022-bot/sock-drop` (public). The code is in `pipeline/` and the progress file is `series_state.json`.
 - Series bible doc (Claude Docs): https://claude.ai/artifact/Fv8YdwjrkaoqnMTFcnR44m
-- YouTube channel: StreetFamee, uploaded through the **Zapier** connector (app `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`).
+- YouTube channel: StreetFamee, uploaded through the **Zapier** connector (app `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`, connection "YouTube #3" = `02da7d69-11a2-8ed7-bbbe-37d095da8c60`, the only one to use).
 
 ## 0. Get the repo and read the state
 1. Run `add_repo` (owner `justin099022-bot`, repo `sock-drop`, access `push`), then clone it to `/home/claude/sock-drop` the way the tool says.
@@ -29,9 +29,11 @@ Justin asked for this to run fully automatically: every two days, a fresh cloud 
 - Render: `python3 render.py` → concat with `-c copy` → `python3 audio.py` → loudnorm I=-14 → mux into `clean.mp4` → burn the captions: `ffmpeg -i clean.mp4 -vf ass=captions.ass -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a copy SockDrop_EpN_FINAL.mp4`.
 - Check frames of the finished file at about 10 moments before going on.
 
-## 4. Host the file for Zapier (GitHub release)
-- `gh api repos/justin099022-bot/sock-drop/releases -X POST -f tag_name=epN-upload -f name="Episode N upload" -F draft=false -F prerelease=true` → note the `id`.
-- Upload the asset: `curl -sS -X POST -H "Authorization: token $(gh auth token)" -H "Content-Type: video/mp4" --data-binary @SockDrop_EpN_FINAL.mp4 "https://uploads.github.com/repos/justin099022-bot/sock-drop/releases/<id>/assets?name=SockDrop_EpN_FINAL.mp4"`. If that token route fails, try `gh release upload epN-upload SockDrop_EpN_FINAL.mp4`. The download URL is `https://github.com/justin099022-bot/sock-drop/releases/download/epN-upload/SockDrop_EpN_FINAL.mp4`.
+## 4. Host the file for Zapier (the `upload-test` branch)
+GitHub releases and branch deletion are blocked for Claude, so one branch, `upload-test`, holds the current upload file. Each run replaces that file with a normal push (no force push).
+- Make an upload copy to keep the repo small: `ffmpeg -i SockDrop_EpN_FINAL.mp4 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -c:a copy SockDrop_EpN.mp4` (aim for under 25 MB).
+- `git clone --depth 1 --branch upload-test https://github.com/justin099022-bot/sock-drop /home/claude/upl` (run `find . -maxdepth 1 -name '*:*'` in the folder first, as add_repo says). Then `git rm -q --ignore-unmatch *.mp4`, copy in `SockDrop_EpN.mp4`, commit "Episode N upload file", and `git -c push.negotiate=true push origin upload-test`.
+- Video URL for Zapier: `https://raw.githubusercontent.com/justin099022-bot/sock-drop/upload-test/SockDrop_EpN.mp4`. Check it with `curl -sI` and look for a 200 status.
 
 ## 5. Upload and publish through Zapier, with details written for THIS episode
 Run `inspect_zapier_actions` (YouTubeV4CLIAPI, upload_video) first, then `execute_zapier_write_action` with:
@@ -42,8 +44,8 @@ Run `inspect_zapier_actions` (YouTubeV4CLIAPI, upload_video) first, then `execut
 - `category_id`: Film & Animation (resolve it with the dynamic enum; usually "1"). `made_for_kids`: true. `default_language` and `default_audio_language`: "en". `notify_subscribers`: true.
 - Publish time: the next 12:00 AM America/New_York. Set `privacy_status` "private" and `publish_at` to that time in ISO 8601 with the offset (e.g. 2026-12-08T00:00:00-05:00). If Zapier or YouTube refuses `publish_at` (it is meant for Partner channels), use the fallback in `youtube.publish_mode` in the state file.
 - Record the returned video id and the Shorts link `https://youtube.com/shorts/<id>`.
-- Then delete the release and its tag: `gh api -X DELETE repos/justin099022-bot/sock-drop/releases/<id>` and `gh api -X DELETE repos/justin099022-bot/sock-drop/git/refs/tags/epN-upload`.
-- YouTube's AI-use disclosure cannot be set through Zapier. If `youtube.ai_disclosure_note` says so, mention it in Justin's message.
+- Always pass `connection_id` `02da7d69-11a2-8ed7-bbbe-37d095da8c60` ("YouTube #3"). That is the only connection that reaches StreetFamee; Justin asked that only this one be used. Check that the upload result shows channelTitle "StreetFamee".
+- AI-use disclosure: right after the upload, use the same connection's "Make API Mutating Request" (tool_name `youtube_make_api_mutating_request`): PUT `https://www.googleapis.com/youtube/v3/videos?part=status`, body `{"id":"<video id>","status":{"privacyStatus":"private","publishAt":"<same publish time in UTC, e.g. 2026-12-08T05:00:00Z>","selfDeclaredMadeForKids":true,"containsSyntheticMedia":true,"embeddable":true,"publicStatsViewable":true,"license":"youtube"}}` with header Content-Type application/json. Then GET `videos?part=status&id=<id>` (tool_name `youtube_make_api_get_request`) and check that publishAt, selfDeclaredMadeForKids and containsSyntheticMedia came back right. If the PUT fails, leave it and tell Justin the disclosure needs ticking in Studio.
 
 ## 6. Record it
 - Copy the new `scenes.py` to `pipeline/episodes/epN_scenes.py` (and the voices LINES, captions list and any new art functions) so nothing is lost. Update `series_state.json`: last_episode_made, the episode entry (title, youtube_title, summary, status, video id, Shorts URL, publish time), remove it from `planned`, and add a `log` line. Commit and push to `main` (`git -c push.negotiate=true push`).
