@@ -29,6 +29,15 @@ Justin asked for this to run fully automatically: every two days, a fresh cloud 
 - Render: `python3 render.py` → concat with `-c copy` → `python3 audio.py` → loudnorm I=-14 → mux into `clean.mp4` → burn the captions: `ffmpeg -i clean.mp4 -vf ass=captions.ass -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a copy SockDrop_EpN_FINAL.mp4`.
 - Check frames of the finished file at about 10 moments before going on.
 
+## 3b. Editing pass (required every episode, before hosting)
+Justin asked for every episode to get a proper edit so it plays well as a Short. Do these in the code (scenes.py, captions.py, audio.py), re-render only the scenes you change, and check the result.
+1. **Hook in second 1:** motion and big on-screen text from the very first frame, with no slow fade-in. The first spoken line starts by 0.3 s.
+2. **Pacing:** no shot holds longer than about 3 s without a camera move, cut or new action. Add a quick punch-in (zoom 1.0→1.08 over about 0.15 s, using cam()) on every joke and reveal, and a short shake() on impacts.
+3. **Captions:** they already pop in (scale animation in captions.py). Highlight 1-2 keywords per line in yellow, keep every caption to 2 lines or fewer, and keep them off characters' faces. If a caption covers a face in the contact sheet, move it with an ASS `\pos(540,y)` override for that line.
+4. **Sound:** a whoosh on every hard cut, an impact sound on every hit, music ducked under voices (already in audio.py), the final mix at -14 LUFS with peaks no higher than -1.5 dB, and the one-second silence trick only where it is the joke.
+5. **Loop:** the last 0.5 s has to flow into the first 0.5 s. The same dryer rumble continues across the seam, and the framing matches.
+6. **Self-review:** make a 1-frame-per-second contact sheet of the finished, captioned file (`ffmpeg -i SockDrop_EpN_FINAL.mp4 -vf fps=1,scale=216:384,tile=8x7 review.png`), look at it with Read, and fix anything off-model, off-screen, overlapping or empty. Repeat until a picky viewer would scroll-stop and watch it again.
+
 ## 4. Host the file for Zapier (the `upload-test` branch)
 GitHub releases and branch deletion are blocked for Claude, so one branch, `upload-test`, holds the current upload file. Each run replaces that file with a normal push (no force push).
 - Make an upload copy to keep the repo small: `ffmpeg -i SockDrop_EpN_FINAL.mp4 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -c:a copy SockDrop_EpN.mp4` (aim for under 25 MB).

@@ -58,7 +58,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 with open('captions.ass','w') as f:
     f.write(hdr)
     for a,b,txt in caps:
-        f.write(f'Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\fad(40,40)}}{txt}\n')
+        f.write(f'Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\fad(40,60)\\fscx70\\fscy70\\t(0,110,\\fscx108\\fscy108)\\t(110,190,\\fscx100\\fscy100)}}{txt}\n')
 with open('captions.srt','w') as f:
     import re
     for i,(a,b,txt) in enumerate(caps,1):
