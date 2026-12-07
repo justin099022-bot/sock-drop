@@ -68,104 +68,77 @@ def theme(t0, t1, g=1.0):
         if sub in (0, 4): put(music, t, kick(), 0.35 * g)
         if sub == 0: put(music, t, lp(saw(midi(ch[0] - 24), beat * 3.5), 400) * env(int(beat * 3.5 * SR), 0.01, 0.2), 0.12 * g)
         t += beat / 2; k += 1
-theme(3.6, 28.4)
-# tension: low drone + brass hit
-put(music, 28.4, lp(saw(midi(31), 5.0) + saw(midi(31) * 1.005, 5.0), 300) * env(int(5 * SR), 0.8, 1.0), 0.12)
-brass = lp(sum(saw(midi(m), 1.6) for m in (31, 38, 43)), 700) * env(int(1.6 * SR), 0.05, 0.8)
-put(music, 30.6, brass, 0.22)
-put(music, 31.0, lp(saw(midi(29), 1.4), 500) * env(int(1.4 * SR), 0.1, 0.6), 0.12)
-# pizzicato sneak 35.4-38.0
-pz = [64, 67, 64, 60, 62, 65, 62, 59, 60, 64, 67, 72]
-for i, m in enumerate(pz):
-    put(music, 35.4 + i * 0.22, pl(m, 0.25) * np.exp(-tt(0.25) * 14), 0.3)
-# hero swell 38.0-41.4 + drum roll
-for m in (60, 64, 67, 72):
-    d = 3.4; x = lp(saw(midi(m), d) + saw(midi(m) * 1.004, d), 1200) * np.linspace(0.05, 1, int(d * SR)) * env(int(d * SR), 0.05, 0.15)
-    put(music, 38.0, x, 0.06)
-roll_t = 38.6
-while roll_t < 41.3:
-    put(music, roll_t, bp(noise(0.06), 200, 4000) * np.exp(-tt(0.06) * 50), 0.12 + 0.25 * (roll_t - 38.6) / 2.7)
-    roll_t += 0.045
-put(music, 41.0, kick(), 0.6)
-# twist sting at 41.55 then sad music box 43.4-45.6
-st = sum(lp(saw(midi(m), 1.8), 1500) for m in (61, 65, 68, 72)) * np.exp(-tt(1.8) * 2.2) * env(int(1.8 * SR), 0.005)
-put(music, 41.6, st, 0.12)
-box = [69, 72, 76, 74, 72, 69, 71, 72]
-for i, m in enumerate(box):
-    put(music, 43.4 + i * 0.27, sine(midi(m + 12), 0.8) * np.exp(-tt(0.8) * 6) * env(int(0.8 * SR), 0.002), 0.14)
-
-# ------------------------------------------------ SFX
-# dryer rumble shared across loop seam: R covers 46.6..48.0 then 0..2.2
-R_len = (TOTAL - 46.6) + 2.2
-R = lp(noise(R_len), 140, 3) * 2.2
-tR = tt(R_len)
-R *= (0.75 + 0.25 * np.sin(2 * np.pi * 2.2 * tR))
-thumps = np.zeros_like(R)
-for k in np.arange(0, R_len, 0.42): put(thumps, k, kick() * 0.5)
-R += thumps * 0.6
-cut = int((TOTAL - 46.6) * SR)
-ramp = np.ones(cut); ramp[:int(0.4 * SR)] = np.linspace(0.2, 1, int(0.4 * SR))
-put(sfx, 46.6, R[:cut] * ramp, 0.5)
-put(sfx, 0.0, R[cut:] * env(len(R) - cut, 0.0, 0.25), 0.5)
-# crack zap, whoosh, suction pop
-put(sfx, 0.85, bp(noise(0.5), 2000, 7000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 37 * tt(0.5)))) * env(int(0.5 * SR), 0.01, 0.2), 0.25)
-put(sfx, 1.35, bp(noise(0.45), 300, 3000) * np.linspace(0, 1, int(0.45 * SR)) ** 2, 0.5)
-put(sfx, 1.8, sweep(300, 1400, 0.08) * env(int(0.08 * SR), 0.002, 0.03), 0.6)
-# falling whistle and poof
-put(sfx, 2.25, sweep(1800, 500, 1.3) * env(int(1.3 * SR), 0.05, 0.1), 0.18)
-put(sfx, 2.25, bp(noise(1.3), 200, 1200) * 0.4 * env(int(1.3 * SR), 0.1, 0.2), 0.3)
+# ---- ep2 cues
+# guard march (shared across loop seam): drum hits on every guard hop + low brass stabs
+def march(t0, t1, g=1.0):
+    k = t0
+    while k < t1 - 0.01:
+        put(music, k, kick(), 0.55 * g)
+        put(music, k + beat / 2, clap(), 0.18 * g)
+        k += beat
+    for m0 in np.arange(t0, t1 - 0.05, beat * 2):
+        put(music, m0, lp(sum(saw(midi(m), 0.25) for m in (43, 50, 55)), 900) * env(int(0.25 * SR), 0.01, 0.1), 0.12 * g)
+march(0.0, 1.55)
+march(26.75, TOTAL)
+# tape-stop PAUSE at 1.55, then near silence (the joke) until 3.0
+put(sfx, 1.42, bp(noise(0.03), 1500, 6000) * np.exp(-tt(0.03) * 120), 0.8)  # button click
+put(sfx, 1.55, sweep(600, 60, 0.35, 'saw') * env(int(0.35 * SR), 0.003, 0.1), 0.18)
+put(sfx, 1.55, lp(noise(0.35), 800) * np.linspace(1, 0, int(0.35 * SR)), 0.4)
+put(sfx, 1.9, sine(1900, 0.08) * env(int(0.08 * SR), 0.003, 0.03), 0.25)
+# cut whoosh helper
+def whoosh(t0, g=0.35):
+    put(sfx, t0 - 0.12, bp(noise(0.3), 400, 4000) * np.sin(np.linspace(0, np.pi, int(0.3 * SR))) ** 2, g)
+for c in (3.0, 6.4, 9.6, 14.3, 16.5, 18.7, 23.9, 26.75):
+    whoosh(c)
+# quiet paused hum + boop
+put(music, 3.0, lp(sine(midi(48), 3.2) + 0.5 * sine(midi(55), 3.2), 600) * env(int(3.2 * SR), 0.2, 0.3), 0.06)
+put(sfx, 3.5, sweep(500, 1400, 0.12) * env(int(0.12 * SR), 0.003, 0.04), 0.45)
+for i in range(3): put(sfx, 4.15 + i * 0.55, sine(1100, 0.05) * env(int(0.05 * SR), 0.003, 0.02), 0.2)
+put(sfx, 5.9, bp(noise(0.25), 2000, 6000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 30 * tt(0.25)))), 0.08)
+# unpause tape start
+put(sfx, 6.15, sweep(60, 600, 0.25, 'saw') * env(int(0.25 * SR), 0.003, 0.05), 0.15)
+# royal fanfare + chain jingle + sparkle as the queen descends
+fan = [(0.0, 60), (0.12, 64), (0.24, 67), (0.36, 72)]
+for dt, m in fan:
+    put(music, 6.4 + dt, lp(saw(midi(m), 0.5) + saw(midi(m) * 1.005, 0.5), 2200) * env(int(0.5 * SR), 0.01, 0.2), 0.12)
+put(music, 6.88, lp(sum(saw(midi(m), 1.2) for m in (60, 64, 67, 72)), 2500) * env(int(1.2 * SR), 0.01, 0.6), 0.09)
+for i in range(14): put(sfx, 6.45 + i * 0.05, sine(2600 + (i % 3) * 400, 0.08) * np.exp(-tt(0.08) * 40), 0.08)
+put(sfx, 7.12, kick(), 0.5)
+for i in range(12): put(sfx, 7.15 + i * 0.035, sine(1800 + i * 250, 0.3) * np.exp(-tt(0.3) * 10), 0.05)
+# light court theme under the conversation
+theme(7.6, 14.3, 0.6)
+put(sfx, 10.4, sweep(700, 1300, 0.1) * env(int(0.1 * SR), 0.003, 0.03), 0.25)  # bubble pop
+put(sfx, 11.5, sweep(700, 1300, 0.1)[::-1] * env(int(0.1 * SR), 0.003, 0.03), 0.2)
+for f in (3520, 4186): put(sfx, 12.25, sine(f, 0.6) * np.exp(-tt(0.6) * 6), 0.12)  # gleam ting
+put(sfx, 13.75, kick(), 0.3)
+# dramatic price sting + drone
+put(music, 14.3, lp(sum(saw(midi(m), 2.2) for m in (36, 43, 48)), 600) * env(int(2.2 * SR), 0.01, 1.0), 0.16)
+put(music, 14.3, lp(saw(midi(24), 4.4) + saw(midi(24) * 1.006, 4.4), 250) * env(int(4.4 * SR), 0.3, 0.8), 0.12)
+for f in (3520, 4186): put(sfx, 15.5, sine(f, 0.6) * np.exp(-tt(0.6) * 6), 0.12)
+for i in range(3): put(sfx, 16.7 + i * 0.25, sweep(500, 900, 0.08) * env(int(0.08 * SR), 0.003, 0.03), 0.18)  # ? pops
+# quirky deadpan + mystery
+pz = [64, 67, 64, 60, 62, 65, 62, 59]
+for i, m in enumerate(pz): put(music, 18.7 + i * 0.27, pl(m, 0.25) * np.exp(-tt(0.25) * 14), 0.28)
+for i, m in enumerate([76, 79, 83, 88, 83, 79, 76, 83]):
+    put(music, 21.1 + i * 0.22, sine(midi(m), 0.7) * np.exp(-tt(0.7) * 5) * env(int(0.7 * SR), 0.002), 0.11)
+put(sfx, 21.35, kick(), 0.35)
+put(music, 21.1, lp(saw(midi(40), 2.8) + saw(midi(40) * 1.006, 2.8), 500) * env(int(2.8 * SR), 0.4, 0.6), 0.08)
+put(sfx, 22.85, sweep(300, 120, 0.25, 'saw') * np.exp(-tt(0.25) * 8), 0.2)  # tug twang
+put(sfx, 22.85, kick(), 0.4)
+# tick tock + GUARDS hit
+for i in range(4): put(sfx, 24.0 + i * 0.42, bp(noise(0.03), 2500 if i % 2 == 0 else 1600, 7000) * np.exp(-tt(0.03) * 150), 0.5)
+put(music, 24.0, lp(saw(midi(31), 1.8), 400) * env(int(1.8 * SR), 0.1, 0.5), 0.1)
+put(music, 25.85, lp(sum(saw(midi(m), 0.9) for m in (31, 38, 43, 50)), 1200) * env(int(0.9 * SR), 0.01, 0.5), 0.2)
+put(sfx, 25.85, kick(), 0.8)
 poof = lp(noise(0.35), 900) * np.exp(-tt(0.35) * 10)
-put(sfx, 3.6, poof, 1.4)
-# remy pop + power on beep-boop
-put(sfx, 7.0, poof, 0.9)
-put(sfx, 7.35, sine(1320, 0.07) * env(int(0.07 * SR), 0.003, 0.02), 0.3); put(sfx, 7.45, sine(1760, 0.09) * env(int(0.09 * SR), 0.003, 0.03), 0.3)
-def beep(t0, f=1500): put(sfx, t0, sine(f, 0.06) * env(int(0.06 * SR), 0.003, 0.02), 0.25)
-beep(10.62); beep(11.9)
-# button click + sting with screams
-put(sfx, 13.2, bp(noise(0.03), 1500, 6000) * np.exp(-tt(0.03) * 120), 0.8)
-put(sfx, 13.3, lp(sum(saw(midi(m), 0.6) for m in (72, 75, 78)), 2500) * np.exp(-tt(0.6) * 5), 0.08)
-# timer slam + ticks
-put(sfx, 16.2, kick(), 0.6); put(sfx, 16.2, bp(noise(0.1), 1000, 5000) * np.exp(-tt(0.1) * 40), 0.4)
-tick = bp(noise(0.02), 3000, 8000) * np.exp(-tt(0.02) * 200)
-k = 17.2
-while k < 41.2:
-    if not (34.3 < k < 35.5): put(sfx, k, tick, 0.35 if k < 36 else 0.5)
-    k += 1.0
-# race: slide whistle, coins, creak, twang, splat
-put(sfx, 22.4, sweep(600, 1500, 0.6) * env(int(0.6 * SR), 0.02, 0.1), 0.15)
-put(sfx, 22.4, bp(noise(2.0), 400, 2500) * env(int(2.0 * SR), 0.1, 0.3), 0.18)
-coin = lambda: sum(np.sin(2 * np.pi * f * tt(0.35)) * np.exp(-tt(0.35) * 12) for f in (2637, 3520, 4186)) / 3
-for c in (24.55, 25.05, 25.55, 26.05):
-    put(sfx, c, coin(), 0.35); put(sfx, c + 0.06, coin(), 0.2)
-put(sfx, 26.4, bp(noise(0.5), 300, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * tt(0.5))), 0.12)
-tw = sweep(220, 110, 0.5, 'saw') * np.exp(-tt(0.5) * 6) * (1 + 0.5 * np.sin(2 * np.pi * 18 * tt(0.5)))
-put(sfx, 26.95, lp(tw, 2000), 0.35)
-put(sfx, 27.2, lp(noise(0.3), 1500) * np.exp(-tt(0.3) * 14) + kick() [:int(0.3 * SR)] * 0.6, 0.8)
-# beast rumble + growl
-rum = lp(noise(3.0), 90, 3) * 3.0 * env(int(3 * SR), 0.2, 1.0)
-put(sfx, 28.4, rum, 0.7)
-put(sfx, 31.0, lp(noise(1.3) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * tt(1.3))), 400) * env(int(1.3 * SR), 0.1, 0.4), 0.25)
-# mute beep (silence after)
-put(sfx, 34.3, sine(1900, 0.09) * env(int(0.09 * SR), 0.003, 0.03), 0.4)
-# leap whoosh, shimmer
-put(sfx, 41.0, bp(noise(0.5), 400, 4000) * np.linspace(0.2, 1, int(0.5 * SR)) * env(int(0.5 * SR), 0.01, 0.1), 0.45)
-for i in range(10): put(sfx, 41.25 + i * 0.03, sine(2000 + i * 300, 0.25) * np.exp(-tt(0.25) * 12), 0.05)
-# record scratch
-sc = bp(noise(0.45), 300, 3000) * np.abs(np.sin(2 * np.pi * np.cumsum(np.linspace(9, 2, int(0.45 * SR))) / SR))
-put(sfx, 41.5, sc * env(int(0.45 * SR), 0.005, 0.1), 0.7)
-# landing thud, door slam, start button
-put(sfx, 45.72, kick() * 0.8 + lp(noise(0.3), 600)[:int(0.3 * SR)] * np.exp(-tt(0.3) * 15), 0.8)
-put(sfx, 45.96, (kick() * 1.0 + lp(noise(0.3), 2500) * np.exp(-tt(0.3) * 20)), 1.0)
-put(sfx, 46.5, sine(1200, 0.12) * env(int(0.12 * SR), 0.003, 0.04), 0.35)
+for i in range(4): put(sfx, 25.9 + i * 0.07, poof, 0.6)
 
 # ------------------------------------------------ VOICES
 for k, t0 in VO.items():
     x, sr = sf.read(f'vo/{k}.wav')
     if x.ndim > 1: x = x.mean(1)
-    if k == 'v16':  # cut off "Not the—" abruptly at loop point
-        x = x[:int((48.0 - t0) * SR)]
+    x = x[:max(0, int((TOTAL - t0) * SR))]
     g = 1.0
-    if k in ('v04', 'v05'): g = 0.8
     put(vox, t0, x, g)
 
 # ducking: music down under voice
@@ -173,10 +146,9 @@ venv = np.abs(vox); venv = lp(venv, 4) * 6; venv = np.clip(venv, 0, 1)
 duck = 1 - 0.55 * venv
 music_d = music * duck
 mix = music_d * 0.9 + sfx * 0.8 + vox * 1.0
-# the mute gag: total silence 34.4-35.4
-a, b = int(34.42 * SR), int(35.4 * SR)
-mix[a:b] = 0
-fade = int(0.02 * SR); mix[a - fade:a] *= np.linspace(1, 0, fade)
+# the pause gag: music + sfx drop out right after the tape-stop
+a, b = int(1.9 * SR), int(3.0 * SR)
+mix[a:b] = vox[a:b] + sfx[a:b] * 0.8
 mix = np.tanh(mix * 1.1) * 0.95
 sf.write('mix.wav', np.stack([mix, mix], 1).astype(np.float32), SR)
 print('peak', float(np.abs(mix).max()), 'rms', float(np.sqrt((mix ** 2).mean())))

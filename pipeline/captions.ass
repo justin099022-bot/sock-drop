@@ -10,23 +10,18 @@ Style: Cap,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00220F14,&H64000000,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.25,0:00:01.51,Cap,,0,0,0,,{\fad(40,40)}NOT THE {\c&H34B1F2&}SPIN CYCLE!
-Dialogue: 0,0:00:05.00,0:00:06.84,Cap,,0,0,0,,{\fad(40,40)}Whoa... is this {\c&H34B1F2&}sock heaven?
-Dialogue: 0,0:00:07.50,0:00:09.39,Cap,,0,0,0,,{\fad(40,40)}Nope. Lost and found.
-Dialogue: 0,0:00:09.39,0:00:10.60,Cap,,0,0,0,,{\fad(40,40)}Mostly {\c&H34B1F2&}LOST.
-Dialogue: 0,0:00:10.65,0:00:11.88,Cap,,0,0,0,,{\fad(40,40)}Press 1 for help.
-Dialogue: 0,0:00:11.93,0:00:13.18,Cap,,0,0,0,,{\fad(40,40)}Press 2 to {\c&H34B1F2&}PANIC.
-Dialogue: 0,0:00:13.30,0:00:14.25,Cap,,0,0,0,,{\fad(40,40)}{\c&H34B1F2&}AAAAAH!
-Dialogue: 0,0:00:14.60,0:00:16.51,Cap,,0,0,0,,{\fad(40,40)}Only way home: the {\c&H34B1F2&}DOOR.
-Dialogue: 0,0:00:16.56,0:00:19.13,Cap,,0,0,0,,{\fad(40,40)}It opens when a human\Nopens the dryer.
-Dialogue: 0,0:00:19.20,0:00:20.54,Cap,,0,0,0,,{\fad(40,40)}Easy. Don't worry.
-Dialogue: 0,0:00:20.54,0:00:22.44,Cap,,0,0,0,,{\fad(40,40)}I've got a {\c&H34B1F2&}plan{\c&HFFFFFF&}... -ish.
-Dialogue: 0,0:00:27.45,0:00:28.46,Cap,,0,0,0,,{\fad(40,40)}Part of the plan!
-Dialogue: 0,0:00:31.00,0:00:32.66,Cap,,0,0,0,,{\fad(40,40)}{\c&H34B1F2&}FINDERS... KEEPERS!
-Dialogue: 0,0:00:33.80,0:00:34.40,Cap,,0,0,0,,{\fad(40,40)}Mute.
-Dialogue: 0,0:00:38.20,0:00:38.98,Cap,,0,0,0,,{\fad(40,40)}Come with me!
-Dialogue: 0,0:00:39.00,0:00:41.25,Cap,,0,0,0,,{\fad(40,40)}Can't. Low battery. {\c&H34B1F2&}GO!
-Dialogue: 0,0:00:42.30,0:00:42.89,Cap,,0,0,0,,{\fad(40,40)}{\c&H34B1F2&}PIP?!
-Dialogue: 0,0:00:42.90,0:00:43.71,Cap,,0,0,0,,{\fad(40,40)}{\c&H34B1F2&}PENNY?!
-Dialogue: 0,0:00:43.75,0:00:45.49,Cap,,0,0,0,,{\fad(40,40)}finders... keepers.
-Dialogue: 0,0:00:46.70,0:00:48.00,Cap,,0,0,0,,{\fad(40,40)}Oh no... not the—
+Dialogue: 0,0:00:00.12,0:00:01.50,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,700)}Remy! Hit {\c&H34B1F2&}PAUSE!
+Dialogue: 0,0:00:03.10,0:00:04.08,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,700)}Ha! {\c&H34B1F2&}Boop.
+Dialogue: 0,0:00:04.10,0:00:05.74,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,700)}Pause lasts\N{\c&H34B1F2&}three seconds.
+Dialogue: 0,0:00:05.75,0:00:06.41,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,700)}{\c&H34B1F2&}THREE?!
+Dialogue: 0,0:00:07.60,0:00:09.57,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}Who dares run\Nin {\c&H34B1F2&}MY{\c&HFFFFFF&} palace?
+Dialogue: 0,0:00:09.70,0:00:10.68,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}I'm looking for {\c&H34B1F2&}Penny!
+Dialogue: 0,0:00:10.73,0:00:11.48,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}Teal bow?
+Dialogue: 0,0:00:11.50,0:00:13.74,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}Ooh. I know {\c&H34B1F2&}exactly{\c&HFFFFFF&}\Nwhere she is.
+Dialogue: 0,0:00:13.75,0:00:14.28,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\c&H34B1F2&}WHERE?!
+Dialogue: 0,0:00:14.40,0:00:16.53,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,560)}Bring me the thing\Nyou {\c&H34B1F2&}lost first.
+Dialogue: 0,0:00:16.60,0:00:18.28,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,560)}The thing I lost...\N{\c&H34B1F2&}first?
+Dialogue: 0,0:00:18.80,0:00:20.94,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,900)}Press 1 if you\Nhave {\c&H34B1F2&}no idea.
+Dialogue: 0,0:00:24.00,0:00:25.38,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}Tick tock, {\c&H34B1F2&}little sock.
+Dialogue: 0,0:00:25.48,0:00:26.90,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\c&H34B1F2&}GUARDS!
+Dialogue: 0,0:00:26.95,0:00:28.50,Cap,,0,0,0,,{\fad(40,60)\fscx70\fscy70\t(0,110,\fscx108\fscy108)\t(110,190,\fscx100\fscy100)}{\pos(540,700)}Uh oh.

@@ -199,6 +199,9 @@ def remy(ctx, x, y, s, face=1, eyes='normal', armL=(-60, 60), armR=(60, 60), bat
     toon(ctx, [lambda: rrect(ctx, -60, -350, 60, -252, 20)], hexc('0f1418'), lw=5)
     ctx.save(); rrect(ctx, -60, -350, 60, -252, 20); ctx.clip()
     cyan = (0.25, 0.94, 1.0)
+    if screen_icon == 'pause':
+        ctx.set_source_rgba(*cyan, glow)
+        rrect(ctx, -30, -330, -8, -272, 6); ctx.fill(); rrect(ctx, 8, -330, 30, -272, 6); ctx.fill()
     if screen_icon is None:
         for ex in (-25, 25):
             ey = -306 + (math.sin(t * 9) * 2 if talk else 0)
@@ -385,4 +388,145 @@ def big_text(ctx, lines, cx, cy, size=96, fg=(1, 1, 1), hi=None, scale=1.0, alph
         ctx.set_line_width(size * 0.16); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_source_rgba(*DARK, alpha); ctx.stroke_preserve()
         col = hi[i] if hi and hi[i] else fg
         ctx.set_source_rgba(col[0], col[1], col[2], alpha); ctx.fill()
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- QUEEN GLIMMER (ep2)
+GEM = hexc('e8489a'); GEM_L = hexc('ff9ad0'); GEM_D = hexc('b02a72'); GOLD = hexc('f2c14e'); GOLD_D = hexc('c8902a')
+def _gem_path(ctx):
+    ctx.move_to(0, -215)
+    ctx.curve_to(40, -175, 112, -140, 112, -78)
+    ctx.curve_to(112, -18, 60, 12, 0, 12)
+    ctx.curve_to(-60, 12, -112, -18, -112, -78)
+    ctx.curve_to(-112, -140, -40, -175, 0, -215); ctx.close_path()
+
+def queen(ctx, x, y, s, t=0.0, eyes='smug', mouth='smile', talk=0.0, armL=(-60, 40), armR=(60, 40), rot=0.0, gleam=0.0, look=(0, 0)):
+    """single sparkly drop earring. (x, y) = bottom of the gem."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    # ear-wire hook
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for col, w in ((DARK, 22), (GOLD, 9)):
+        ctx.move_to(0, -262); ctx.curve_to(0, -330, 70, -350, 70, -300); ctx.curve_to(70, -270, 40, -255, 34, -240)
+        ctx.set_line_width(w); setc(ctx, col); ctx.stroke()
+    # pearl dangle
+    noodle(ctx, 0, 8, 0, 40, 0, GOLD, w=5)
+    toon(ctx, [lambda: ellipse(ctx, 0, 58, 22, 22)], hexc('f7f2ea'), lw=5)
+    ellipse(ctx, -7, 51, 6, 5); setc(ctx, (1, 1, 1)); ctx.fill()
+    # arms (gold chain-y noodles)
+    for side, (ax, ay) in ((-1, armL), (1, armR)):
+        sx0, sy0 = 100 * side, -85
+        noodle(ctx, sx0, sy0, sx0 + ax, sy0 + ay, 18 * side, GOLD, w=10, hand=GOLD, hand_r=13)
+    # bezel + gem
+    toon(ctx, [lambda: ellipse(ctx, 0, -238, 30, 26)], GOLD)
+    toon(ctx, [lambda: _gem_path(ctx)], GEM)
+    ctx.save(); _gem_path(ctx); ctx.clip()
+    # facets
+    for (pts, col) in ((((0, -215), (-112, -78), (-40, -70)), GEM_L), (((0, -215), (40, -70), (112, -78)), GEM_D),
+                       (((-112, -78), (0, 12), (-40, -70)), GEM_D), (((112, -78), (0, 12), (40, -70)), GEM_L)):
+        ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.close_path(); ctx.set_source_rgba(col[0], col[1], col[2], 0.55); ctx.fill()
+    ctx.set_line_width(3); ctx.set_source_rgba(1, 1, 1, 0.35)
+    for (a, b) in (((0, -215), (-40, -70)), ((0, -215), (40, -70)), ((-40, -70), (40, -70)), ((-40, -70), (0, 12)), ((40, -70), (0, 12))):
+        ctx.move_to(*a); ctx.line_to(*b); ctx.stroke()
+    ellipse(ctx, -55, -140, 16, 30); ctx.set_source_rgba(1, 1, 1, 0.55); ctx.fill()
+    ctx.restore()
+    # crown
+    toon(ctx, [lambda: (ctx.move_to(-38, -228), ctx.line_to(-44, -268), ctx.line_to(-20, -248), ctx.line_to(0, -280),
+                        ctx.line_to(20, -248), ctx.line_to(44, -268), ctx.line_to(38, -228), ctx.close_path())], GOLD, lw=4.5)
+    for cx_, col in ((-44, '42c26a'), (0, '3e8ef7'), (44, '42c26a')):
+        ellipse(ctx, cx_, -270 if cx_ else -282, 6, 6); setc(ctx, hexc(col)); ctx.fill()
+    # face
+    ex1, ex2, ey = -36 + look[0], 36 + look[0], -100 + look[1]
+    for i, ex in enumerate((ex1, ex2)):
+        if eyes == 'closed':
+            ctx.set_line_width(5); setc(ctx, DARK); ctx.move_to(ex - 16, ey); ctx.curve_to(ex - 6, ey + 8, ex + 6, ey + 8, ex + 16, ey); ctx.stroke()
+        else:
+            ry = {'smug': 15, 'wide': 25, 'narrow': 9}.get(eyes, 18)
+            ellipse(ctx, ex, ey, 18, ry + 4); setc(ctx, (1, 1, 1)); ctx.fill_preserve(); ctx.set_line_width(4); setc(ctx, DARK); ctx.stroke()
+            ellipse(ctx, ex + 3, ey + 2, 9, min(ry, 13)); setc(ctx, hexc('3b1340')); ctx.fill()
+            ellipse(ctx, ex, ey - 3, 3.5, 3.5); setc(ctx, (1, 1, 1)); ctx.fill()
+            if eyes in ('smug', 'narrow'):  # heavy lids
+                ctx.save(); ellipse(ctx, ex, ey, 19, ry + 5); ctx.clip()
+                ctx.rectangle(ex - 25, ey - 40, 50, 40 - (ry * 0.15)); setc(ctx, GEM_D); ctx.fill(); ctx.restore()
+                ctx.set_line_width(5); setc(ctx, DARK); ctx.move_to(ex - 19, ey - ry * 0.15); ctx.line_to(ex + 19, ey - ry * 0.15); ctx.stroke()
+        # lashes
+        ctx.set_line_width(4); setc(ctx, DARK); sd = -1 if i == 0 else 1
+        for k in range(3):
+            bx = ex + sd * (8 + k * 6); by = ey - 18 + k * 3
+            ctx.move_to(bx, by); ctx.line_to(bx + sd * 10, by - 10); ctx.stroke()
+        # brow
+        ctx.set_line_width(5); ctx.move_to(ex - 16, ey - 34 - (6 * sd if eyes != 'wide' else 0)); ctx.line_to(ex + 16, ey - 34 + (6 * sd if eyes != 'wide' else -4)); ctx.stroke()
+    mx, my = 0, -48
+    if talk > 0 or mouth == 'open':
+        rx, ry = 20, 6 + 14 * (talk if talk else 0.8)
+        ellipse(ctx, mx, my, rx, ry); setc(ctx, hexc('5a1a2a')); ctx.fill_preserve(); ctx.set_line_width(4.5); setc(ctx, DARK); ctx.stroke()
+    elif mouth == 'smirk':
+        ctx.set_line_width(5); setc(ctx, DARK); ctx.move_to(mx - 20, my); ctx.curve_to(mx - 5, my + 6, mx + 10, my + 4, mx + 24, my - 10); ctx.stroke()
+    else:
+        ctx.set_line_width(5); setc(ctx, DARK); ctx.move_to(mx - 20, my - 3); ctx.curve_to(mx - 8, my + 10, mx + 8, my + 10, mx + 20, my - 3); ctx.stroke()
+    # blush
+    for ex in (ex1 - 12, ex2 + 12):
+        ellipse(ctx, ex, -62, 14, 8); ctx.set_source_rgba(1, 0.75, 0.85, 0.6); ctx.fill()
+    # gleam star
+    if gleam > 0:
+        gx, gy, r = 60, -165, 60 * gleam
+        ctx.move_to(gx, gy - r); ctx.line_to(gx + r * 0.18, gy - r * 0.18); ctx.line_to(gx + r, gy); ctx.line_to(gx + r * 0.18, gy + r * 0.18)
+        ctx.line_to(gx, gy + r); ctx.line_to(gx - r * 0.18, gy + r * 0.18); ctx.line_to(gx - r, gy); ctx.line_to(gx - r * 0.18, gy - r * 0.18); ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill()
+    ctx.restore()
+
+# ---------------------------------------------------------------- SEQUIN GUARD (ep2)
+SILVER = hexc('cfd8e3'); SILVER_D = hexc('9aa6b5')
+def guard(ctx, x, y, s, t=0.0, face=1, legs=0.0, rot=0.0, eyes='angry', mouth='grr', spear=True, look=(0, 0)):
+    """round silver sequin soldier with a thimble helmet and toothpick spear. (x, y) = feet."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * face, s)
+    # legs
+    for side in (-1, 1):
+        kx = side * 26 + legs * side * 30
+        noodle(ctx, side * 22, -60, kx, 0, 8 * side, SILVER_D, w=10)
+        toon(ctx, [lambda kx=kx: ellipse(ctx, kx + 8, 0, 20, 10)], hexc('2a2d33'), lw=4)
+    # spear (behind body, right hand)
+    if spear:
+        ctx.save(); ctx.translate(85, -110); ctx.rotate(-0.5)
+        toon(ctx, [lambda: rrect(ctx, -5, -150, 5, 120, 4)], hexc('e9c99a'), lw=4)
+        toon(ctx, [lambda: (ctx.move_to(-5, -150), ctx.line_to(0, -178), ctx.line_to(5, -150), ctx.close_path())], hexc('e9c99a'), lw=4)
+        toon(ctx, [lambda: (ctx.move_to(5, -140), ctx.line_to(48, -126), ctx.line_to(5, -110), ctx.close_path())], hexc('ff6fb5'), lw=4)
+        ctx.restore()
+    # arms
+    noodle(ctx, -62, -110, -90, -70, -10, SILVER_D, w=9, hand=SILVER, hand_r=11)
+    noodle(ctx, 62, -110, 85, -110, 10, SILVER_D, w=9, hand=SILVER, hand_r=11)
+    # sequin body
+    toon(ctx, [lambda: ellipse(ctx, 0, -120, 72, 72)], SILVER)
+    ctx.set_line_width(5); ctx.set_source_rgba(1, 1, 1, 0.7); ctx.arc(0, -120, 58, 3.6, 4.6); ctx.stroke()
+    ctx.set_line_width(3); setc(ctx, SILVER_D); ctx.arc(0, -120, 50, 0, 7); ctx.stroke()
+    ellipse(ctx, 0, -78, 7, 6); setc(ctx, DARK); ctx.fill()  # sequin hole
+    # thimble helmet
+    toon(ctx, [lambda: (ctx.move_to(-56, -168), ctx.line_to(-46, -228), ctx.curve_to(-40, -250, 40, -250, 46, -228), ctx.line_to(56, -168), ctx.close_path())], GOLD, lw=5)
+    toon(ctx, [lambda: rrect(ctx, -62, -176, 62, -160, 8)], GOLD_D, lw=4)
+    setc(ctx, GOLD_D)
+    for (dx, dy) in ((-24, -190), (0, -192), (24, -190), (-12, -212), (12, -212), (0, -232)):
+        ctx.arc(dx, dy, 4, 0, 7); ctx.fill()
+    # face
+    for i, ex in enumerate((-22 + look[0], 22 + look[0])):
+        ey = -128 + look[1]
+        if eyes == 'wide':
+            ellipse(ctx, ex, ey, 14, 17); setc(ctx, (1, 1, 1)); ctx.fill_preserve(); ctx.set_line_width(3.5); setc(ctx, DARK); ctx.stroke()
+            ellipse(ctx, ex + 2, ey + 2, 6, 8); setc(ctx, DARK); ctx.fill()
+        else:
+            ellipse(ctx, ex, ey, 9, 12); setc(ctx, DARK); ctx.fill()
+            ellipse(ctx, ex - 3, ey - 4, 3, 3); setc(ctx, (1, 1, 1)); ctx.fill()
+            sd = -1 if i == 0 else 1
+            ctx.set_line_width(6); setc(ctx, DARK); ctx.move_to(ex - 14, ey - (28 if i == 0 else 19)); ctx.line_to(ex + 14, ey - (19 if i == 0 else 28)); ctx.stroke()
+    ctx.set_line_width(5); setc(ctx, DARK)
+    if mouth == 'grr':
+        ctx.move_to(-18, -92); [ctx.line_to(-18 + k * 6, -92 + (4 if k % 2 else -4)) for k in range(1, 7)]; ctx.stroke()
+    else:
+        ellipse(ctx, 0, -92, 9, 9); ctx.fill()
+    ctx.restore()
+
+def pause_bars(ctx, cx, cy, s, alpha=1.0):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s)
+    for x0 in (-60, 15):
+        rrect(ctx, x0 + 6, -70 + 8, x0 + 51, 78, 12); ctx.set_source_rgba(0, 0, 0, 0.35 * alpha); ctx.fill()
+        rrect(ctx, x0, -70, x0 + 45, 70, 12); ctx.set_source_rgba(1, 1, 1, alpha); ctx.fill_preserve()
+        ctx.set_line_width(10); ctx.set_source_rgba(*DARK, alpha); ctx.stroke()
     ctx.restore()

@@ -17,7 +17,11 @@ Justin asked for this to run fully automatically: every two days, a fresh cloud 
 
 ## 2. Write the episode
 - Use the planned beat for N if there is one. Otherwise write a new one that follows `season_1_arc_after_6` (or the current season's arc) and the `format_rules`. Episode 20 of each season is a finale: write the next season's arc into the state file.
-- 45-60 seconds. It loops: the final line cuts off into "NOT THE SPIN CYCLE!". Original and family-friendly, made for kids.
+- 25-35 seconds (aim for about 30). Condense the planned beats: fewer beats, faster cuts, keep only what drives to the payoff. Viewers in the Shorts feed decide in the first 2 seconds (Ep1 at 49 s kept ~22%; the channel's best Short kept ~51%).
+- Cold open: frame 1 is the episode's most exciting or funniest moment (or the cliffhanger payoff), already in motion. No title card, logo, recap or slow establishing shot first; move any intro to the end or drop it.
+- The first spoken line is 8 words or fewer and makes kids want to know what happens. Something visibly happens every 1-2 seconds.
+- End on a quick gentle cliffhanger; any "follow" CTA lasts 2 seconds or less. The last shot flows back into the first shot so it loops. The YouTube title says the exciting thing in plain words a kid understands.
+- Original and family-friendly, made for kids.
 
 ## 3. Build it
 - `art.py` holds the characters (sock(), remy(), grizzle(), hand(), text helpers). Add new prop or character functions for the episode's new lost object.
@@ -31,7 +35,7 @@ Justin asked for this to run fully automatically: every two days, a fresh cloud 
 
 ## 3b. Editing pass (required every episode, before hosting)
 Justin asked for every episode to get a proper edit so it plays well as a Short. Do these in the code (scenes.py, captions.py, audio.py), re-render only the scenes you change, and check the result.
-1. **Hook in second 1:** motion and big on-screen text from the very first frame, with no slow fade-in. The first spoken line starts by 0.3 s.
+1. **Hook in second 1:** frame 0 is the most exciting moment already in motion, with big on-screen text, no slow fade-in. The first spoken line (8 words or fewer) starts by 0.3 s. Check frame 0 and the 1-second mark of the finished file specifically.
 2. **Pacing:** no shot holds longer than about 3 s without a camera move, cut or new action. Add a quick punch-in (zoom 1.0→1.08 over about 0.15 s, using cam()) on every joke and reveal, and a short shake() on impacts.
 3. **Captions:** they already pop in (scale animation in captions.py). Highlight 1-2 keywords per line in yellow, keep every caption to 2 lines or fewer, and keep them off characters' faces. If a caption covers a face in the contact sheet, move it with an ASS `\pos(540,y)` override for that line.
 4. **Sound:** a whoosh on every hard cut, an impact sound on every hit, music ducked under voices (already in audio.py), the final mix at -14 LUFS with peaks no higher than -1.5 dB, and the one-second silence trick only where it is the joke.

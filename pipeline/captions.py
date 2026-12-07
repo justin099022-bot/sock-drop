@@ -17,27 +17,23 @@ def hl(s, words):
     for w in words: s = s.replace(w, Y + w + Wt)
     return s
 S = seg
+TOP = '{\\pos(540,700)}'; MID = '{\\pos(540,900)}'; HI = '{\\pos(540,560)}'
 caps = [
- (S['v01'][0][0], S['v01'][0][1]+0.2, 'NOT THE ' + Y + 'SPIN CYCLE!'),
- (S['v02'][0][0], S['v02'][1][1]+0.2, 'Whoa... is this ' + Y + 'sock heaven?'),
- (S['v03'][0][0], S['v03'][1][1]+0.1, 'Nope. Lost and found.'),
- (S['v03'][2][0]-0.05, S['v03'][2][1]+0.2, 'Mostly ' + Y + 'LOST.'),
- (S['v03'][3][0]-0.05, S['v03'][3][1]+0.15, 'Press 1 for help.'),
- (S['v03'][4][0]-0.05, S['v03'][4][1]+0.1, 'Press 2 to ' + Y + 'PANIC.'),
- (13.3, 14.25, Y + 'AAAAAH!'),
- (S['v06'][0][0], S['v06'][0][1]+0.15, 'Only way home: the ' + Y + 'DOOR.'),
- (S['v06'][1][0]-0.05, S['v06'][1][1]+0.1, 'It opens when a human' + '\\N' + 'opens the dryer.'),
- (S['v07'][0][0], S['v07'][1][1]+0.1, 'Easy. Don\'t worry.'),
- (S['v07'][2][0]-0.05, S['v07'][3][1]+0.3, 'I\'ve got a ' + Y + 'plan' + Wt + '... -ish.'),
- (S['v08'][0][0], S['v08'][0][1]+0.25, 'Part of the plan!'),
- (S['v09'][0][0], S['v09'][1][1]+0.35, Y + 'FINDERS... KEEPERS!'),
- (S['v10'][0][0], 34.4, 'Mute.'),
- (S['v11'][0][0], S['v11'][0][1]+0.12, 'Come with me!'),
- (S['v12'][0][0], S['v12'][2][1]+0.2, 'Can\'t. Low battery. ' + Y + 'GO!'),
- (S['v13'][0][0], S['v13'][0][1]+0.3, Y + 'PIP?!'),
- (S['v14'][0][0], S['v14'][0][1]+0.45, Y + 'PENNY?!'),
- (S['v15'][0][0], S['v15'][1][1]+0.4, 'finders... keepers.'),
- (S['v16'][0][0], 48.0, 'Oh no... not the\u2014'),
+ (S['v01'][0][0], S['v01'][1][1]+0.12, TOP + 'Remy! Hit ' + Y + 'PAUSE!'),
+ (S['v02'][0][0], S['v03'][0][0]-0.02, TOP + 'Ha! ' + Y + 'Boop.'),
+ (S['v03'][0][0], S['v03'][0][1]+0.05, TOP + 'Pause lasts' + '\\N' + Y + 'three seconds.'),
+ (S['v04'][0][0], S['v04'][0][1]+0.25, TOP + Y + 'THREE?!'),
+ (S['v05'][0][0], S['v05'][1][1]+0.15, 'Who dares run' + '\\N' + 'in ' + Y + 'MY' + Wt + ' palace?'),
+ (S['v06'][0][0], S['v06'][0][1]+0.05, 'I\'m looking for ' + Y + 'Penny!'),
+ (S['v06'][1][0], S['v06'][1][1]+0.15, 'Teal bow?'),
+ (S['v07'][0][0], S['v07'][1][1]+0.1, 'Ooh. I know ' + Y + 'exactly' + Wt + '\\N' + 'where she is.'),
+ (S['v08'][0][0], S['v08'][0][1]+0.12, Y + 'WHERE?!'),
+ (S['v09'][0][0], S['v09'][1][1]+0.15, HI + 'Bring me the thing' + '\\N' + 'you ' + Y + 'lost first.'),
+ (S['v10'][0][0], S['v10'][1][1]+0.2, HI + 'The thing I lost...' + '\\N' + Y + 'first?'),
+ (S['v11'][0][0], S['v11'][0][1]+0.1, MID + 'Press 1 if you' + '\\N' + 'have ' + Y + 'no idea.'),
+ (S['v12'][0][0], S['v12'][0][1]+0.05, 'Tick tock, ' + Y + 'little sock.'),
+ (S['v12'][1][0], S['v12'][1][1]+0.25, Y + 'GUARDS!'),
+ (S['v13'][0][0], 28.5, TOP + 'Uh oh.'),
 ]
 def ts(t):
     h = int(t//3600); m = int(t%3600//60); s = t%60

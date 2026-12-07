@@ -1,48 +1,59 @@
 {
   "series": "SOCK DROP",
-  "format": "45-60 second vertical (1080x1920, 30fps) 2D cartoon YouTube Short, family-friendly, ages 8-12",
+  "format": "25-35 second vertical (1080x1920, 30fps) 2D cartoon YouTube Short, family-friendly, ages 8-12 (cold open on the most exciting moment)",
   "season_length": 20,
   "current_season": 1,
-  "last_episode_made": 1,
+  "last_episode_made": 2,
   "upload_timezone": "America/New_York",
   "publish_time_local": "00:00",
   "series_bible_doc": "https://claude.ai/artifact/Fv8YdwjrkaoqnMTFcnR44m",
   "format_rules": [
-    "Open mid-spin in the dryer: Pip screams 'NOT THE SPIN CYCLE!' (cold open, 0-2s)",
+    "Cold open: frame 1 is the episode's most exciting or funniest moment, already in motion; first spoken line 8 words or fewer (no title card/recap first)",
     "On-screen countdown pill 'DOOR OPENS IN 0:25' drives every episode",
     "One new lost-object character per episode",
     "One Remy button gag per episode (mute, pause, rewind, volume, power...)",
-    "End on a cliffhanger, slam back into the dryer, FOLLOW FOR PART N+1, last line cuts into the opening scream so it loops",
+    "End on a quick gentle cliffhanger; FOLLOW FOR PART N+1 for 2 s or less; the last shot flows into the first shot so it loops",
     "Original music and SFX only (synthesized in audio.py); no copyrighted songs or characters"
   ],
   "characters": {
     "Pip": "red/cream striped crew sock, mustard toe+heel, glossy black eyes, red yarn noodle arms, hole near toe; overconfident planner; catchphrase 'Don't worry. I've got a plan... -ish.'; voice kokoro sid 6 pitched +4.5",
     "Remy": "charcoal retro TV remote, red power-button cap, cyan LED eyes on screen, colored keypad 1-9*0#; deadpan guide; 'Press one for help. Press two to panic.'; voice sid 9 speed 1.15 with lo-fi filter",
     "Grizzle": "towering grey-lavender lint beast, amber eyes, felt teeth, buttons and threads in fur; lonely collector; 'Finders... KEEPERS.'; voice sid 10 pitched -6, low-pass",
-    "Penny": "Pip's matching sock with a teal bow and lashes; clever and calm; captured by Grizzle; voice sid 1"
+    "Penny": "Pip's matching sock with a teal bow and lashes; clever and calm; captured by Grizzle; voice sid 1",
+    "Queen Glimmer": "single sparkly pink drop earring with gold ear-wire hook, tiny gold crown, pearl dangle, heavy-lidded smug eyes with lashes; rules shiny lost things from a jewelry-box throne; voice kokoro sid 8 pitched +1.5 with slight echo; art.queen()",
+    "Sequin Guards": "round silver sequin soldiers with thimble helmets and toothpick spears with pink flags; Queen Glimmer's guards; art.guard()"
   },
   "episodes": [
     {
       "n": 1,
       "season": 1,
       "title": "Lost in the Lint",
-      "youtube_title": "Where Do Your Missing Socks Actually Go? \ud83e\udde6",
+      "youtube_title": "Where Do Your Missing Socks Actually Go? 🧦",
       "summary": "Pip is flung from the dryer into the Lint Lands, meets Remy ('press two to panic'), Remy MUTES Grizzle, Pip reaches the Door but sees Grizzle holding Penny ('Finders... keepers') and lands back in the dryer as the spin starts.",
       "status": "scheduled: public 2026-12-06 00:00 ET",
       "file": "published on YouTube; source in pipeline/ (Episode 1 scenes.py)",
       "youtube_url": "https://youtube.com/shorts/swoOI7jWc4M"
+    },
+    {
+      "n": 2,
+      "season": 1,
+      "title": "The Earring Queen",
+      "youtube_title": "The Earring Queen Knows Where Penny Is! 💎",
+      "length_s": 28.5,
+      "opening_hook": "Remy! Hit PAUSE!",
+      "summary": "Cold open: Sequin Guards charge, Remy hits PAUSE and they freeze (Pip boops one; pause only lasts three seconds). Queen Glimmer descends on a chain, knows exactly where Penny is, but wants 'the thing you lost first.' A glowing loose thread pops out of Pip's toe hole and tugs him somewhere; Queen: 'Tick tock, little sock. GUARDS!' and the charge loops back to the start.",
+      "status": "scheduled: public 2026-12-08 00:00 ET (private + publishAt), made for kids, AI disclosure set, in playlist",
+      "video_id": "sccWHJsvATA",
+      "youtube_url": "https://youtube.com/shorts/sccWHJsvATA",
+      "publish_at": "2026-12-08T00:00:00-05:00",
+      "file": "pipeline/episodes/ep2_scenes.py (+ ep2_voices/captions/audio.py); art in pipeline/art.py"
     }
   ],
   "planned": [
     {
-      "n": 2,
-      "title": "The Earring Queen",
-      "beat": "Queen Glimmer (single sparkly earring) rules shiny lost things; Remy's PAUSE freezes her guards; cliffhanger: she knows where Penny is but wants 'the thing you lost first'"
-    },
-    {
       "n": 3,
       "title": "Puzzle Piece Pete",
-      "beat": "Pete never found where he fits; Remy's REWIND gives Pip one do-over jump; cliffhanger: Pete fits a hidden door in Grizzle's lair"
+      "beat": "Pete never found where he fits; Remy's REWIND gives Pip one do-over jump; cliffhanger: Pete fits a hidden door in Grizzle's lair; carry over from Ep2: Queen Glimmer's price is 'the thing you lost first' and Pip's toe-hole thread glows and tugs toward it"
     },
     {
       "n": 4,
@@ -63,7 +74,8 @@
   "season_1_arc_after_6": "Episodes 7-20: Pip, Penny and Remy explore the new house's dryer world (a different Lint Land each few episodes), Grizzle becomes a reluctant ally, and the season builds to Ep 20 where the gang finds the 'Lost & Found Map' that shows every missing thing's way home. Season 2 starts a new mystery.",
   "log": [
     "2026-12-05: Ep1 uploaded via YouTube Studio (user selected file), scheduled public 2026-12-06 00:00 ET, made for kids.",
-    "2026-12-05: moved to fully cloud pipeline (GitHub repo + Zapier YouTube #3). Test upload with publish_at + made_for_kids succeeded and was deleted."
+    "2026-12-05: moved to fully cloud pipeline (GitHub repo + Zapier YouTube #3). Test upload with publish_at + made_for_kids succeeded and was deleted.",
+    "2026-12-07: Ep2 'The Earring Queen' (28.5 s, cold open on PAUSE gag) uploaded via Zapier YouTube #3, scheduled public 2026-12-08 00:00 ET, id sccWHJsvATA, AI disclosure set, added to playlist. Format switched to 25-35 s hooks, every 3 days."
   ],
   "youtube": {
     "channel": "StreetFamee",
