@@ -105,6 +105,18 @@
       "shorts_url": "https://youtube.com/shorts/yOPOhONKd5M",
       "publish_at": "2026-12-13T11:00:00-05:00",
       "tiktok": "scheduled via Buffer 2026-12-13T11:00-05:00 (post 6b1eb6ef4e5641fbcccd724a)"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "PM",
+      "topic": "Food delivery markup: example $15 in-store meal = $29.21 delivered (app price +15% $17.25, 15% service fee $2.59, $3.99 delivery fee, 8% tax $1.38, $4 tip) vs $16.20 pickup; 2x/week = $3,038/yr vs $1,685/yr = +$1,353/yr; fixes: pick it up, check in-store price, read fees first",
+      "format": "receipt/ticket (dark striped background, paper delivery receipt with zigzag edges, mono line items sliding in, strike-through, +95% / ALMOST 2X stamps, racing yearly bars, slide-in fix cards)",
+      "title": "Your $15 Meal Costs $29 Delivered 🛵 #shorts",
+      "hook": "$15 MEAL = $29?",
+      "video_id": "QWSSeK8a-Kc",
+      "shorts_url": "https://youtube.com/shorts/QWSSeK8a-Kc",
+      "publish_at": "2026-12-13T16:00:00-05:00",
+      "tiktok": "scheduled via Buffer 2026-12-13T16:00:00-05:00 (post 6b1efd405f81751efe29c6e5)"
     }
   ]
 }
