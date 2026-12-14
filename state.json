@@ -143,6 +143,18 @@
       "url": "https://youtube.com/shorts/DGuGWYyB-7Q",
       "publish_at": "2026-12-14T16:00:00-05:00",
       "tiktok": "scheduled via Buffer 2026-12-14T16:00:00-05:00 (post 6b204ec4d8d1226e4bdc4505)"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "EVE",
+      "topic": "Overdraft fees: example $3.20 balance, $5 coffee -> -$1.80 + $27 overdraft fee = $32 coffee (avg fee ~$25-$30, Bankrate Aug 2026); 3 overdrafts in a day = $81 fees for $19 of stuff; fixes: low-balance alerts, opt out of debit-card overdraft coverage, link savings as backup",
+      "format": "text-message chat (bank-alert phone chat, dark striped bg, sliding bubbles, typing dots, red fee bubble with shake, $32.00 counter, stuff-vs-fees bars, color-block fix cards, loop-back CTA 'Comment YES or NO')",
+      "title": "Your $5 Coffee Can Cost $32 (Overdraft Fees) ☕",
+      "hook": "Your $5 coffee just cost $32?",
+      "video_id": null,
+      "url": "TikTok only",
+      "publish_time": "2026-12-14T19:00:00-05:00",
+      "tiktok": "scheduled via Buffer 2026-12-14 7:00 PM ET (post 6b2078cd8f61f5c2da3c881e)"
     }
   ]
 }
