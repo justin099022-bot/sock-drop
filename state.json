@@ -303,6 +303,18 @@
       "url": "TikTok only",
       "publish_time": "2026-12-20T19:00:00-05:00",
       "tiktok": "scheduled via Buffer 2026-12-20 7:00 PM ET (post 6b2861d3544619e16045bf84)"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "AM",
+      "topic": "Stacked sale discounts: 50% + extra 20% off = 60% off, not 70% ($100 example jacket = $40, not $30, before tax, discounts one after another); buy 1 get 1 50% off = only 25% off ($60 for $80 of shoes); buy 2 get 1 free = 33% off ($40 for $60 of shirts); fix: multiply what you still pay (0.50 x 0.80 = 0.40)",
+      "format": "receipt/ticket as a swinging sale price hang-tag (red sunburst, yellow tag, NOPE stamp, YOU THINK $30 vs THE REGISTER SAYS $40, shrinking price bar, doodled jacket/shoes/shirts with price pills, stamps, loop-back CTA '40% + 30% OFF = ??? Comment your answer' (answer 58%))",
+      "title": "50% + 20% Off Is NOT 70% Off 🏷️ #shorts",
+      "hook": "THE SALE SIGN SAYS 50% + 20% OFF = 70% OFF?",
+      "video_id": "wCHteJjnTpg",
+      "url": "https://youtube.com/shorts/wCHteJjnTpg",
+      "publish_at": "2026-12-21T11:00:00-05:00",
+      "tiktok": "scheduled via Buffer 2026-12-21 11:00 AM ET (post 6b2942dada5a922489740f55)"
     }
   ]
 }
