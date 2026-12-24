@@ -435,6 +435,18 @@
       "url": "https://youtube.com/shorts/ZZk2EHoy2EA",
       "publish_at": "2026-12-24T16:00:00-05:00",
       "tiktok": "scheduled via Buffer 2026-12-24T16:00:00-05:00 (post 6b2d7dba17c09749fe1b4473)"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "EVE",
+      "topic": "Buying lunch every workday: example $15 x 250 workdays = $3,750/yr ($15 x 5 days x 50 work weeks); 'it's just $15' vs really $3,750 a year; packed lunch ~$4 = $1,000/yr, so +$2,750 kept every year; don't want to quit? pack just 2 days a week = 2 x $11 x 50 = +$1,100/yr (example, prices vary)",
+      "format": "kinetic typography (bold striped full-screen color backgrounds yellow/navy/red-green split/purple/teal/orange, slamming Inter Black type, red '= $3,750' pill, sliding math rows with $3,750 counter, YOU THINK 'It's just $15' strike-through vs REALLY $3,750 split, BUY vs PACK bar chart with tilted +$2,750 badge, M-F day tiles turning green PACK with +$1,100 counter, orange CTA 'How much is your lunch? Comment the $' with $5/$10/$15/$20+ chips fading back to the hook)",
+      "title": "Your $15 Lunch Costs $3,750 a Year 🥪",
+      "hook": "$15 LUNCH = $3,750 A YEAR?",
+      "video_id": null,
+      "url": "TikTok only",
+      "publish_time": "2026-12-24T19:00:00-05:00",
+      "tiktok": "scheduled via Buffer 2026-12-24 7:00 PM ET (post 6b2da7c7bc1a406ff0cd0ddf)"
     }
   ]
 }
