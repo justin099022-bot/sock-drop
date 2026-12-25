@@ -471,6 +471,18 @@
       "url": "not uploaded: Zapier YouTube upload_video returned 429 Too Many Requests, then 'This action has been throttled without retry' (6 attempts 3:18-3:41 PM ET)",
       "publish_time": "2026-12-25T16:00:00-05:00 (TikTok)",
       "tiktok": "scheduled via Buffer 2026-12-25 4:00 PM ET (post 6b2ecfae20526577bb7c7e57)"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": "EVE",
+      "topic": "Shrinkflation: example $4 snack bag shrinks 16 oz -> 14 oz = 25c -> 28.6c per oz (+14%); buy one a week = 104 oz = 6.5 bags gone, ~$26/yr; BLS counts downsizing as a price increase; fix: check unit price per oz",
+      "format": "hand-drawn notebook with marker annotations (lined paper, red margin, hole punches, doodled orange snack bags 16 oz vs 14 oz with $4 tags, red marker circles/arrows, yellow highlighter swipes, YOU THINK strike-through vs REALLY per-oz math with 28.6c counter, +14% stamp, 52-bag grid with every 8th bag crossed out and 6.5 BAGS GONE counter, purple SHRINKFLATION stamp, shelf-tag doodle with circled unit price, green numbered fix rows, yellow CTA 'Noticed a shrunk bag? Comment YES or NO' with YES/NO chips fading back to the hook)",
+      "title": "Same $4 Bag, Secret 14% Price Hike 🛍️",
+      "hook": "SAME $4 BAG... = +14% PRICE?!",
+      "video_id": null,
+      "url": "TikTok only",
+      "publish_time": "2026-12-25T19:00:00-05:00",
+      "tiktok": "scheduled via Buffer 2026-12-25 7:00 PM ET (post 6b2ef96b3b7750b7eabf009b)"
     }
   ]
 }
