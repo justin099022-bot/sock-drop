@@ -497,6 +497,36 @@
       "hosted_url": "https://raw.githubusercontent.com/justin099022-bot/sock-drop/money-shorts/Money_Short_2026-12-26_AM.mp4",
       "youtube_pending": false,
       "tiktok": "scheduled via Buffer 2026-12-26 11:00 AM ET (post 6b2fda86b240e18b87fdf28d)"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "PM",
+      "topic": "First-job paycheck / FICA: example 20 hrs x $15/hr = $300 gross; Social Security 6.2% $18.60 + Medicare 1.45% $4.35 = $22.95 (7.65% FICA, IRS Topic 751) -> $277.05 net before income & state tax; doesn't come back at tax time (funds Social Security & Medicare); 52 weeks = $15,600 earned, $1,193.40 FICA; $15,600 < 2026 standard deduction $16,100 (single, one job) = $0 federal income tax, so withheld income tax can come back by filing; fixes: read stub every payday, fill out W-4, budget from net pay",
+      "format": "receipt/ticket (striped yellow hook with giant $277.05 and red -$22.95 pill, navy background with zigzag-edged paper PAY STUB in mono type, gross counter, sliding Social Sec/Medicare lines with yellow highlighter, green NET PAY $277.05 and tilted red FICA = 7.65% stamp, gray/green YOU THINK 'I get it back at tax time' strike-through vs REALLY '7.65% never comes back' split, purple year cards $15,600 / $1,193.40 counter / green $0 federal income tax with yellow 'Withheld? FILE to get it back', teal numbered DO THIS cards, orange CTA 'Send this to someone starting their first job' fading back to the hook)",
+      "title": "Earned $300, Got $277.05? Your First Paycheck 💸 #shorts",
+      "hook": "You earned $300. Where'd it go? / $277.05",
+      "video_id": null,
+      "url": null,
+      "publish_time": "2026-12-26T16:00:00-05:00",
+      "hosted_url": "https://raw.githubusercontent.com/justin099022-bot/sock-drop/money-shorts/Money_Short_2026-12-26_PM.mp4",
+      "youtube_pending": true,
+      "youtube_error": "Zapier upload_video throttled ('This action has been throttled without retry.') on 3 tries, 15:17-15:28 ET",
+      "description": "Your first paycheck is smaller than hours x pay. In this example (20 hours x $15/hr = $300 a week), Social Security (6.2%, $18.60) and Medicare (1.45%, $4.35) take $22.95, so you get $277.05 before income tax and state tax. Over a year of weeks like this that's $1,193.40 to FICA, and it doesn't come back at tax time. But $15,600 a year is under the 2026 standard deduction of $16,100 (single, one job), so any federal income tax withheld can come back when you file a return.\nNew money Shorts every day on StreetFamee!\nMore money Shorts: https://www.youtube.com/playlist?list=PLSlT1nNs1_TU\nEducation only, not financial advice.\n#money #personalfinance #moneytips #firstjob #paycheck",
+      "tags": [
+        "first job",
+        "first paycheck",
+        "paycheck",
+        "FICA",
+        "social security tax",
+        "medicare tax",
+        "take home pay",
+        "pay stub",
+        "taxes",
+        "money tips",
+        "personal finance"
+      ],
+      "tiktok_caption": "Earned $300, Got $277.05? Your First Paycheck 💸\n\nExample: $300 week (20 hrs x $15/hr) minus 7.65% FICA = $277.05, and that part doesn't come back at tax time.\nEducation only, not financial advice.\n#money #personalfinance #moneytips #firstjob #paycheck",
+      "tiktok": "scheduled via Buffer 2026-12-26T16:00:00-05:00 (post 6b3021fd6a8dfd2bf7606e8f)"
     }
   ]
 }
