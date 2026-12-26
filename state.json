@@ -483,6 +483,20 @@
       "url": "TikTok only",
       "publish_time": "2026-12-25T19:00:00-05:00",
       "tiktok": "scheduled via Buffer 2026-12-25 7:00 PM ET (post 6b2ef96b3b7750b7eabf009b)"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "AM",
+      "topic": "'No tax on overtime' deduction: only the 'half' of time-and-a-half (premium over regular rate) is deductible from federal income tax (IRS FS-2026-01/FS-2026-13), max $12,500 single; example $20/hr, OT $30/hr, 5 OT hrs/week x 50 weeks = 250 hrs = $7,500 OT pay, deductible $10 x 250 = $2,500 (1/3), ~$300 less tax in 12% bracket; still taxed: Social Security + Medicare 7.65% = $573.75, state tax, withheld each paycheck (break at tax time unless new W-4); fixes: check OT hours on pay stub, claim it on return, update W-4",
+      "format": "full-screen color-block cards (striped yellow/navy/purple/red-green split/black/teal/orange cards, giant $2,500 hook with tilted red 'of your $7,500 OT' pill, $20/hr -> OT $30/hr sliding cards with $7,500 counter, red $20 / green $10 split bar with ONLY THE HALF badge and $2,500 counter, YOU THINK '$7,500 tax-free' strike-through vs REALLY ~$300 counter, sliding STILL TAXED cards, numbered DO THIS cards, orange CTA 'Send this to someone who works overtime' fading back to the hook)",
+      "title": "No Tax on Overtime? Only $2,500 of $7,500 Counts ⏰",
+      "hook": "NO TAX ON OVERTIME? $2,500",
+      "video_id": "EiIu8tRBTQU",
+      "url": "https://youtube.com/shorts/EiIu8tRBTQU",
+      "publish_time": "2026-12-26T11:00:00-05:00",
+      "hosted_url": "https://raw.githubusercontent.com/justin099022-bot/sock-drop/money-shorts/Money_Short_2026-12-26_AM.mp4",
+      "youtube_pending": false,
+      "tiktok": "scheduled via Buffer 2026-12-26 11:00 AM ET (post 6b2fda86b240e18b87fdf28d)"
     }
   ]
 }
