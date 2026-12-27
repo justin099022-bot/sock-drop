@@ -571,7 +571,7 @@
       "publish_time": "2026-12-27T16:00:00-05:00",
       "hosted_url": "https://raw.githubusercontent.com/justin099022-bot/sock-drop/money-shorts/Money_Short_2026-12-27_PM.mp4",
       "youtube_pending": true,
-      "youtube_error": "Zapier YouTube upload returned 429 Too Many Requests on 3 tries (15:16, 15:21, 15:26 ET)",
+      "youtube_error": "Zapier YouTube upload returned 429 Too Many Requests on 3 tries (15:16, 15:21, 15:26 ET); 0b retries at 18:14 and 18:17 ET on 2026-12-27 (EVE run) also throttled",
       "description": "A $50,000 salary isn't the whole story. Your employer also pays its 7.65% half of Social Security and Medicare ($3,825) and, on average, $8,132 toward a single health plan (KFF 2026: $9,804 average premium, workers pay $1,672). That's $61,957 a year, or $29.79 an hour instead of $24.04 over 2,080 hours. Comparing job offers? Count the benefits, and check box 12, code DD on your W-2 to see what your health plan costs.\n\nNew money Shorts every day on StreetFamee!\nMore money Shorts: https://www.youtube.com/playlist?list=PLSlT1nNs1_TU\nEducation only, not financial advice.\n#money #personalfinance #moneytips #salary #jobs",
       "tags": [
         "total compensation",
@@ -588,6 +588,21 @@
       ],
       "tiktok_caption": "Your $50K Job Costs Your Boss $61,957 💼\n\nA $50K salary costs your employer about $61,957 with its payroll taxes and health plan share (KFF 2026 avg, single plan).\nEducation only, not financial advice.\n#money #personalfinance #moneytips #salary #jobs",
       "tiktok": "scheduled via Buffer 2026-12-27 4:00 PM ET (post 6b317223ff2c8162da881021)"
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "EVE",
+      "topic": "Unused vacation days / use-it-or-lose-it PTO: example $50,000/yr / 2,080 hrs = $24.04/hr x 8 = $192.31/day x 5 unused days = $961.54 of paid time off never collected = 40 hours worked for $0 extra; 46% of workers with PTO take less than they get (Pew Research, 2023); fixes: check if days roll over or get paid out, put days on the calendar now, ask HR about payout if you leave; rules vary by job and state",
+      "format": "text-message chat (yellow striped hook with giant red $961.54 between 'Your unused vacation days =' and 'of your pay, gone?' + tilted navy '5 days left | $50K a year' pill, purple background with white phone chat (Jay) sliding gray/blue bubbles 'Taking any days off this year?' / 'Nah. Saving my 5 vacation days' / 'Do they roll over?' / 'Uh... no. Use it or lose it' and tilted red 'Unused = $961.54 of pay gone' pill, navy striped 'The math' sliding white rows with $961.54 yellow counter and '40 hours of paid time off' pill, gray/green YOU THINK 'Skipping vacation makes me look good' strike-through vs REALLY '40 hours worked for $0 extra' + Pew 46% pill, teal 'Before they reset' numbered fix cards, orange CTA 'Send this to someone who never takes a day off' fading back to the hook)",
+      "title": "5 Unused Vacation Days = $961.54 Gone 🏖️",
+      "hook": "Your unused vacation days = $961.54 of your pay, gone?",
+      "video_id": null,
+      "url": "TikTok only",
+      "publish_time": "2026-12-27T19:00:00-05:00",
+      "hosted_url": "https://raw.githubusercontent.com/justin099022-bot/sock-drop/money-shorts/Money_Short_2026-12-27_EVE.mp4",
+      "youtube_pending": false,
+      "tiktok_caption": "5 Unused Vacation Days = $961.54 Gone 🏖️\n\nAt $50K a year, 5 unused use-it-or-lose-it vacation days = $961.54 of paid time off you never collect.\n#money #personalfinance #moneytips #pto #paycheck",
+      "tiktok": "scheduled via Buffer 2026-12-27 7:00 PM ET (post 6b319c4fcd21efd262c95d01)"
     }
   ]
 }
